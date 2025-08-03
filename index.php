@@ -1,0 +1,43 @@
+<?php
+include "koneksi.php"; // Pastikan koneksi.php sudah menggunakan mysqli
+?>
+<html>
+<head>
+    <title>Index Berita</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a href="index.php">Halaman Depan</a> |
+    <a href="arsip_berita.php">Arsip Berita</a> |
+    <a href="input_berita.php">Input Berita</a>
+    <br><br>
+
+    <h2>Halaman Depan ~ Lima Berita Terbaru</h2>
+
+    <?php
+    // Ambil 5 berita terbaru
+    $query = "SELECT A.id_berita, B.nm_kategori, A.judul, A.headline, A.pengirim, A.tanggal
+              FROM berita A
+              JOIN kategori B ON A.id_kategori = B.id_kategori
+              ORDER BY A.id_berita DESC
+              LIMIT 5";
+
+    $sql = mysqli_query($conn, $query);
+
+    while ($hasil = mysqli_fetch_assoc($sql)) {
+        $id_berita = $hasil['id_berita'];
+        $kategori = htmlspecialchars($hasil['nm_kategori']);
+        $judul = htmlspecialchars($hasil['judul']);
+        $headline = nl2br(htmlspecialchars($hasil['headline']));
+        $pengirim = htmlspecialchars($hasil['pengirim']);
+        $tanggal = htmlspecialchars($hasil['tanggal']);
+
+        // Tampilkan berita
+        echo "<font size=4><a href='berita_lengkap.php?id=$id_berita'>$judul</a></font><br>";
+        echo "<small>Berita dikirimkan oleh <b>$pengirim</b> pada tanggal <b>$tanggal</b> dalam kategori <b>$kategori</b></small>";
+        echo "<p>$headline</p>";
+        echo "<hr>";
+    }
+    ?>
+</body>
+</html>
